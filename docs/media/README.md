@@ -2,6 +2,13 @@
 
 Demo media for AeroQuote Compass, grouped by recording date so each folder captures one stage of the app's evolution. Every supplier, price, part and person shown is synthetic.
 
+## 2026-12-07: narrated walkthrough
+
+| File | What it shows | Format |
+| --- | --- | --- |
+| [`aeroquote-compass-narrated-en.mp4`](2026-12-07/aeroquote-compass-narrated-en.mp4) | Narrated walkthrough, result first: the recommended supplier, then buyer validation of 20 AI-extracted quotes, annual landed cost, eligibility and decision, PO Check with a blocked PO and a justified discrepancy, release and the audit trail. Voice and burned-in US English captions are synced word by word with the screen. | MP4 · 1920×1080 · 30 fps · 1 min 35 s · narrated (AI voice clone of the author) |
+| [`aeroquote-compass-narrated.en-US.srt`](2026-12-07/aeroquote-compass-narrated.en-US.srt) | The same captions as a separate file, for platforms that support closed captions (LinkedIn, YouTube). | SRT · US English |
+
 ## 2026-11-10: ERP navigation, PO Check and release
 
 | File | What it shows | Format |
