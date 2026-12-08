@@ -83,3 +83,42 @@ Designed for keyboard and screen-reader use (labelled landmarks, form errors lin
 ## Author
 
 Stephany Alves — *Complexity, made clear.*
+
+## Demo and data
+
+AeroQuote Compass is a procurement demonstration. Suppliers, quotations, prices,
+parts, purchase orders, people and investigation records shown in the demo are
+synthetic and fictitious.
+
+Real quotation text or PDF files uploaded for AI extraction are processed only
+for the authenticated extraction feature. The project does not yet publish a
+complete data-retention, deletion or processing policy. Users should not upload
+confidential, personal or production documents unless they have confirmed the
+applicable data-handling requirements.
+
+The app stores unsaved workspace drafts in the browser. Private RFQ history is
+persisted in Lovable Cloud/Supabase and restricted by Row Level Security.
+
+## Media rights
+
+The project’s original images, videos and audio recordings are protected by
+copyright. Reproduction, republication, distribution, adaptation or use in
+other materials, products, services or AI systems requires prior written
+authorization from the copyright owner.
+
+This restriction does not change the license applicable to the source code.
+Third-party materials remain subject to their respective licenses and terms.
+Media whose authorship, origin or license is not confirmed is not covered by a
+presumed ownership declaration and is pending review.
+
+See `MEDIA-RIGHTS.md` for the complete media policy.
+
+## Governance and privacy
+
+- `docs/DATA-GOVERNANCE.md` — confirmed data categories, storage boundaries and
+  unresolved privacy or retention decisions.
+- `PRIVACY.md` — current application behavior and unresolved privacy questions.
+- `docs/DECISION-LOG.md` — governance and technical decisions with acceptance
+  criteria.
+- `docs/THIRD-PARTY-NOTICES.md` — dependency and provider review inventory.
+- `SECURITY.md` — supported disclosure and incident-reporting guidance.
