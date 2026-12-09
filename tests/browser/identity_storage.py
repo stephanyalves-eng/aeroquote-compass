@@ -1,7 +1,8 @@
 """Signed-in identity (mocked session) and draft storage failure paths, at 1440 and 390px."""
 import asyncio, base64, json, time
 from playwright.async_api import async_playwright
-B = "http://localhost:8080"
+from _support import BASE_URL, artifact_path
+B = BASE_URL
 KEY = "sb-zpsujnynctomqyyhhucl-auth-token"
 EMAIL = "qa.buyer@example.com"
 results = []
@@ -76,7 +77,7 @@ async def main():
                 check(f"{w} {name}: sign-in buttons hidden", await page.get_by_role("button", name="Continue with Google").count() == 0 and await page.get_by_role("button", name="Continue with Lovable").count() == 0)
                 check(f"{w} {name}: zero console/page errors", not errs, errs[:2])
                 check(f"{w} {name}: no horizontal overflow", await overflow(page) <= 0)
-                await page.screenshot(path=f"/tmp/browser/blocked-storage/{w}-{name.replace(' ', '-').replace('/', '-')}.png")
+                await page.screenshot(path=str(artifact_path(f"blocked-storage/{w}-{name.replace(' ', '-').replace('/', '-')}.png")))
                 await ctx.close()
             for name, raw in [("corrupted JSON", "{not json"), ("older schema", json.dumps({"version": 0, "savedAt": "t", "workspace": {"reference": {"rfqNumber": "OLD"}}}))]:
                 ctx, page, errs = await fresh(b, w)

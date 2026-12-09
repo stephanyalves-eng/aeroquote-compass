@@ -1,6 +1,6 @@
 import { analyzeQuote, daysBetween, toUsd } from "./rules";
 import { normalizeSupplierName, sameSupplier } from "./supplier-name";
-import { averageConfidence } from "./workflow";
+import { averageConfidence, quoteErrors } from "./workflow";
 import type { QuoteDocument } from "./workflow";
 import type { QuoteAnalysis, RfqReference } from "./types";
 
@@ -35,6 +35,7 @@ export interface Intelligence {
 export function landedAnalysis(document: QuoteDocument, ref: RfqReference, index: number): Intelligence | null {
   if (!document.confirmed || !document.reviewed || document.excluded) return null;
   const q = document.reviewed;
+  const validationErrors = quoteErrors(q);
   const baseline = analyzeQuote(q, ref, index);
   const supplier = normalizeSupplierName(q.supplier_name, document.text);
   const convert = (v: number | null | undefined) => v == null ? null : toUsd(v, q.currency, ref);
@@ -47,13 +48,14 @@ export function landedAnalysis(document: QuoteDocument, ref: RfqReference, index
   const partialLogistics = (freight == null) !== (insurance == null);
   // Eligibility is blocked only when there is no logistics information at all AND the Incoterm adder cannot be applied.
   const incomplete = freight == null && insurance == null && combinedEstimate == null;
-  const annualLanded = baseline.annualGoodsUsd == null ? null : baseline.annualGoodsUsd + (freight ?? 0) + (insurance ?? 0) + (combinedEstimate ?? 0) + (duties ?? 0) + (other ?? 0) + baseline.oneTimeUsd;
-  const insufficient = !q.certifications.length || q.lead_time_days == null || !q.validity_end_date || !q.part_number || !q.revision;
+  const annualLanded = validationErrors.length || baseline.annualGoodsUsd == null ? null : baseline.annualGoodsUsd + (freight ?? 0) + (insurance ?? 0) + (combinedEstimate ?? 0) + (duties ?? 0) + (other ?? 0) + baseline.oneTimeUsd;
+  const insufficient = validationErrors.length > 0 || !q.certifications.length || q.lead_time_days == null || !q.validity_end_date || !q.part_number || !q.revision;
   const mismatch = Boolean(q.part_number && q.part_number.trim().toUpperCase() !== ref.partNumber.trim().toUpperCase());
   const confidence = averageConfidence(q);
   const late = Boolean(ref.requiredDeliveryDate && q.lead_time_days != null && daysBetween(ref.today, ref.requiredDeliveryDate) < q.lead_time_days);
   const risk = baseline.risk === "High" || mismatch ? "High" : insufficient ? "Insufficient data" : baseline.risk === "Medium" || late || q.commercial_exceptions || (confidence != null && confidence < 70) || incomplete ? "Medium" : "Low";
   const anomalies = baseline.alerts.map((a) => ({ message: a.message, critical: a.severity === "HIGH" }));
+  for (const error of validationErrors) anomalies.push({ message: `Invalid quotation: ${error}`, critical: true });
   if (mismatch) anomalies.push({ message: `Part number ${q.part_number} does not match ${ref.partNumber}.`, critical: true });
   if (partialLogistics) anomalies.push({ message: `${q.insurance == null ? "Insurance" : "Freight"} not quoted; landed cost may be understated.`, critical: false });
   if (!partialLogistics && q.freight == null) anomalies.push({ message: "Freight information is missing; combined Incoterm adder shown separately when available.", critical: false });
@@ -65,7 +67,7 @@ export function landedAnalysis(document: QuoteDocument, ref: RfqReference, index
     freight, insurance, combinedEstimate, duties, other, oneTime: baseline.oneTimeUsd, annualLanded,
     unitLanded: annualLanded == null ? null : annualLanded / ref.annualVolume, estimated, incomplete, risk,
     riskScore: risk === "Insufficient data" ? null : risk === "High" ? 100 : risk === "Medium" ? 50 : 0,
-    eligible: baseline.awardable && !mismatch && risk !== "Insufficient data" && !incomplete,
+    eligible: validationErrors.length === 0 && baseline.awardable && !mismatch && risk !== "Insufficient data" && !incomplete,
     score: null, contributions: [], anomalies, costRank: 0 };
 }
 export function compareDocuments(documents: QuoteDocument[], ref: RfqReference, weights: Weights): Intelligence[] {

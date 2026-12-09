@@ -1,12 +1,12 @@
 import asyncio,re
-from pathlib import Path
 from playwright.async_api import async_playwright
-O=Path('/tmp/browser/round3')
+from _support import BASE_URL, artifact_dir
+O=artifact_dir("round3")
 async def main():
  async with async_playwright() as p:
   b=await p.chromium.launch(headless=True);pg=await (await b.new_context(viewport={'width':1280,'height':1800})).new_page()
   errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
-  await pg.goto('http://localhost:8080',wait_until='networkidle')
+  await pg.goto(BASE_URL,wait_until='networkidle')
   await pg.get_by_role('button',name=re.compile('Extended sample')).click()
   await pg.get_by_role('button',name='Validate sample quotes (demo)',exact=True).click()
   await pg.get_by_role('button',name='Continue to compare',exact=True).click()

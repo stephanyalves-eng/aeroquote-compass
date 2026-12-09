@@ -3,17 +3,17 @@ import asyncio
 import re
 from pathlib import Path
 from playwright.async_api import async_playwright
+from _support import BASE_URL, artifact_dir
 
 
 async def main():
-    screenshots = Path("/tmp/browser/review-flag-filter")
-    screenshots.mkdir(parents=True, exist_ok=True)
+    screenshots = artifact_dir("review-flag-filter")
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         page = await browser.new_page(viewport={"width": 1280, "height": 1800})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        await page.goto("http://localhost:8080", wait_until="networkidle")
+        await page.goto(BASE_URL, wait_until="networkidle")
         await page.get_by_role("button", name="RFQ Setup", exact=True).click()
         await page.get_by_role("button", name=re.compile("Extended sample")).click()
         toggle = page.get_by_role("button", name="Flagged fields only", exact=True)

@@ -1,9 +1,11 @@
 import asyncio, json
 from pathlib import Path
+from urllib.request import urlopen
 from playwright.async_api import async_playwright
-import requests
-AXE = requests.get("https://cdn.jsdelivr.net/npm/axe-core@4.10.2/axe.min.js", timeout=30).text
-B = "http://localhost:8080"
+from _support import BASE_URL
+with urlopen("https://cdn.jsdelivr.net/npm/axe-core@4.10.2/axe.min.js", timeout=30) as response:
+    AXE = response.read().decode("utf-8")
+B = BASE_URL
 out = []
 def log(*a): out.append(" ".join(str(x) for x in a)); print(*a, flush=True)
 async def axe(page, name):
@@ -51,7 +53,6 @@ async def main():
                 await page.goto(B + f"/?view={v}", wait_until="networkidle"); await page.wait_for_timeout(700)
                 await overflow(page, f"{w} {v}")
                 await axe(page, f"{w} {v}")
-                if v == "decisions" and w == 1440: 
             # back/forward
             await page.goto(B + "/?view=quotations", wait_until="networkidle"); await page.wait_for_timeout(500)
             await page.goto(B + "/?view=comparison", wait_until="networkidle"); await page.wait_for_timeout(500)

@@ -57,6 +57,13 @@ describe("AeroQuote deterministic rules", () => {
     const a = compareDocuments([doc({ incoterm: null })], ref, DEFAULT_WEIGHTS)[0];
     expect(a?.incomplete).toBe(true); expect(a?.eligible).toBe(false);
   });
+  it("does not recommend an invalid quote with quoted freight when cost has zero weight", () => {
+    const weights = { cost: 0, leadTime: 40, risk: 0, payment: 30, compliance: 20, commercial: 10 };
+    const list = compareDocuments([doc({ unit_price: null, freight: 100 })], ref, weights);
+    expect(list[0]).toMatchObject({ annualLanded: null, eligible: false, risk: "Insufficient data" });
+    expect(list[0]?.anomalies.some((anomaly) => anomaly.critical && anomaly.message.includes("unit price"))).toBe(true);
+    expect(decisionInsights(list, ref).recommended).toBeNull();
+  });
   it("reports insufficient risk data", () => expect(compareDocuments([doc({ lead_time_days: null })], ref, DEFAULT_WEIGHTS)[0]?.risk).toBe("Insufficient data"));
   it("keeps critical mismatch unawardable", () => {
     const list = compareDocuments([doc({ revision: "B" })], ref, DEFAULT_WEIGHTS);

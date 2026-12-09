@@ -2,6 +2,7 @@
 import asyncio
 import re
 from playwright.async_api import async_playwright
+from _support import BASE_URL
 
 
 async def main():
@@ -10,7 +11,7 @@ async def main():
         page = await browser.new_page(viewport={"width": 1280, "height": 1800})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        await page.goto("http://localhost:8080", wait_until="networkidle")
+        await page.goto(BASE_URL, wait_until="networkidle")
         await page.get_by_role("button", name="RFQ Setup", exact=True).click()
         await page.get_by_role("button", name=re.compile("Extended sample")).click()
         for width in [320, 360, 390, 430, 768, 883, 1024, 1280, 1440]:
