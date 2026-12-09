@@ -1,7 +1,8 @@
 """Regression checks: save state, beforeunload, setup errors, demo scope, axe AA."""
 import asyncio
 from playwright.async_api import async_playwright
-URL = "http://localhost:8080"
+from _support import BASE_URL
+URL = BASE_URL
 results = []
 def check(name, ok, info=""):
     results.append(ok); print(("PASS" if ok else "FAIL"), name, info)

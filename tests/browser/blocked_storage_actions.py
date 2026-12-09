@@ -1,7 +1,8 @@
 """Blocked storage: demo, comparison, export, AI extraction and save stay error-free at 1440 and 390px."""
 import asyncio, re
 from playwright.async_api import async_playwright
-B = "http://localhost:8080"
+from _support import BASE_URL
+B = BASE_URL
 MSG = "Your browser is blocking site storage, so sign-in is unavailable. The demo, comparison and exports keep working."
 BLOCKED = "Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } });"
 results = []

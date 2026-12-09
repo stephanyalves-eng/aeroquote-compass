@@ -2,11 +2,11 @@
 Run against the dev server:  python3 tests/browser/po_acceptance.py
 Uses the extended 20-quote sample (pre-extracted, no AI calls). Exits non-zero on any failure."""
 import asyncio, re, sys
-from pathlib import Path
 from playwright.async_api import async_playwright
+from _support import BASE_URL, artifact_dir
 
-URL = "http://localhost:8080"
-SHOTS = Path("/tmp/browser/po-accept"); SHOTS.mkdir(parents=True, exist_ok=True)
+URL = BASE_URL
+SHOTS = artifact_dir("po-accept")
 JUST = "Reviewed against the synthetic purchase policy and accepted (demo)."
 # scenario -> (expected status after load, has acceptable review items, releasable once all review items accepted)
 EXPECT = {

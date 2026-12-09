@@ -6,7 +6,7 @@ Demo media for AeroQuote Compass, grouped by recording date so each folder captu
 
 | File | What it shows | Format |
 | --- | --- | --- |
-| [`aeroquote-compass-narrated-en.mp4`](2026-12-07/aeroquote-compass-narrated-en.mp4) | Narrated walkthrough, result first: the recommended supplier, then buyer validation of 20 AI-extracted quotes, annual landed cost, eligibility and decision, PO Check with a blocked PO and a justified discrepancy, release and the audit trail. Voice and burned-in US English captions are synced word by word with the screen. | MP4 · 1920×1080 · 30 fps · 1 min 35 s · narrated (AI voice clone of the author) |
+| [`aeroquote-compass-narrated-en.mp4`](2026-12-07/aeroquote-compass-narrated-en.mp4) | Narrated walkthrough, result first: the recommended supplier, then buyer validation of 20 pre-extracted synthetic demo records, annual landed cost, eligibility and decision, PO Check with a blocked PO and a justified discrepancy, release and the audit trail. Uploaded PDF, XLS/XLSX, CSV and TXT quotations can be processed with AI extraction after sign-in. The Extended sample shown here is pre-extracted and makes no AI calls; the narration should not be taken as evidence that these 20 records were extracted live. | MP4 · 1920×1080 · 30 fps · 1 min 35 s · narrated (AI voice clone of the author) |
 | [`aeroquote-compass-narrated.en-US.srt`](2026-12-07/aeroquote-compass-narrated.en-US.srt) | The same captions as a separate file, for platforms that support closed captions (LinkedIn, YouTube). | SRT · US English |
 
 ## 2026-11-10: ERP navigation, PO Check and release
@@ -14,7 +14,7 @@ Demo media for AeroQuote Compass, grouped by recording date so each folder captu
 | File | What it shows | Format |
 | --- | --- | --- |
 | [`aeroquote-compass-demo.mp4`](2026-11-10/aeroquote-compass-demo.mp4) | Full walkthrough. It opens with the **results** (recommended supplier, released PO, auditable trail) and then shows the **process**: RFQ setup → buyer validation → comparison → decision → PO Check → release → revision control → audit trail. | MP4 · 1920×1080 · 30 fps · 3 min 50 s · no audio |
-| [`aeroquote-compass-validation-to-recommendation.gif`](2026-11-10/aeroquote-compass-validation-to-recommendation.gif) | Buyer validation of 20 AI-extracted quotes (critical blockers, low confidence) through to the explained recommendation. | GIF · 960 px · ~27 s loop |
+| [`aeroquote-compass-validation-to-recommendation.gif`](2026-11-10/aeroquote-compass-validation-to-recommendation.gif) | Buyer validation of 20 pre-extracted synthetic demo records (critical blockers, low confidence) through to the explained recommendation. The Extended sample makes no AI calls. | GIF · 960 px · ~27 s loop |
 | [`aeroquote-compass-po-check-to-release.gif`](2026-11-10/aeroquote-compass-po-check-to-release.gif) | PO Check: a blocked PO, non-critical discrepancies accepted with written justification, then the correct PO released. | GIF · 960 px · ~19 s loop |
 | [`aeroquote-compass-short-16x9.mp4`](2026-11-10/aeroquote-compass-short-16x9.mp4) | 77 s cut: result first, then six steps (validation, decision, PO Check, discrepancies, release, audit). For LinkedIn desktop, YouTube, dev.to and Medium embeds. | MP4 · 1920×1080 · no audio |
 | [`aeroquote-compass-short-4x5.mp4`](2026-11-10/aeroquote-compass-short-4x5.mp4) | Same cut in portrait, with a large step title above the screen recording so it reads on a phone. Best for the LinkedIn feed. | MP4 · 1080×1350 · no audio |

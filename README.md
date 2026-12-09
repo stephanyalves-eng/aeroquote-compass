@@ -31,7 +31,7 @@ Navigation is ERP-style, grouped as **Operate / Decide / Trace**.
 
 - **Dashboard** — KPIs, items requiring attention, notifications and a weekly chart of recommendations after buyer confirmation (period selector and comparison with the previous interval).
 - **RFQ Setup** — part, revision, volume, certification, currency, exchange rates and freight/insurance adders, with field-level validation.
-- **Quotations** — AI extraction from text or PDF (sign-in required) plus demo samples: **Classic** (4 quotes) and **Extended** (20 quotes).
+- **Quotations** — AI extraction from uploaded PDF, XLS/XLSX, CSV or TXT files (sign-in required), plus demo samples: **Classic** (4 quotes) and **Extended** (20 pre-extracted quotes).
 - **Buyer Validation** — pending-items panel, field-level confirmation of critical fields, flags and filters, and bulk confirmation limited by confidence thresholds with preview and undo.
 - **Supplier Comparison & Decisions** — landed-cost breakdown with sources and formulas, eligibility with reasons, recommendation explanation, what-if scenarios, and overrides that require a written justification.
 - **Purchase Orders & Release Control** — PO lifecycle (draft → issued → verified → released), PO Check against the approved decision with configurable tolerances, mandatory controls that block release, supplier acknowledgement, and PO document/PDF.
@@ -56,6 +56,33 @@ bun run test       # run the unit test suite (vitest run)
 ```
 
 AI extraction and saved history need the backend environment variables provided by Lovable Cloud.
+
+### Browser regression test
+
+The browser regression scripts use Python 3 and Playwright in addition to the
+Bun dependencies. From the repository root, install the pinned Python package
+and its Chromium browser:
+
+```bash
+python -m pip install -r requirements-browser.txt
+python -m playwright install chromium
+```
+
+In one terminal, start the app on the port expected by the browser scripts:
+
+```bash
+bun run dev:browser
+```
+
+In another terminal, run the PO lifecycle regression:
+
+```bash
+bun run test:browser:po-lifecycle
+```
+
+Browser tests save artifacts under the operating system's temporary directory
+by default. Set `AEROQUOTE_BASE_URL` to use a different local app URL or
+`AEROQUOTE_BROWSER_ARTIFACTS` to choose another artifact directory.
 
 ## Project structure
 
